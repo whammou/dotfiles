@@ -73,5 +73,3 @@ vim.api.nvim_create_autocmd({ "WinResized", "VimResized" }, {
     end
   end,
 })
-
-

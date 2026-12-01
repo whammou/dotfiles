@@ -117,37 +117,11 @@ require("orgmode").setup({
   },
 })
 
--- Patch OrgMarkup.has_valid_parent to allow emphasis inside block contents.
--- nvim-orgmode's emphasis highlighter only scans paragraphs, but inside blocks
--- exprs are direct children of (contents). Without this, *bold* /italic/ etc.
--- inside #+begin_quote blocks are plain text, not highlighted.
-do
-  local ok, OrgMarkup = pcall(require, 'orgmode.colors.highlighter.markup')
-  if ok then
-    local orig = OrgMarkup.has_valid_parent
-    function OrgMarkup:has_valid_parent(item)
-      local parent = item.node:parent()
-      if not parent then return false end
-
-      parent = parent:parent()
-      if not parent then return false end
-
-      if parent:type() == 'paragraph' or parent:type() == 'link_desc' then
-        return true
-      end
-
-      -- Allow emphasis inside quote/block contents (expr → contents → block)
-      if parent:type() == 'contents' then
-        local p = parent:parent()
-        if p and (p:type() == 'block' or p:type() == 'dynamic_block') then
-          return true
-        end
-      end
-
-      return orig(self, item)
-    end
-  end
-end
+-- Emphasis in block contents used to be patched here via
+-- orgmode.colors.highlighter.markup. nvim-orgmode@e29856d removed that module
+-- (markup is parsed by the grammar now), so the patch was a silent no-op.
+-- config.orgmode.emphasis_fallback covers block contents and the other spans
+-- tree-sitter-org 2.1.0 misses.
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "orgagenda",
@@ -160,6 +134,7 @@ vim.api.nvim_create_autocmd("FileType", {
 return {
   require("config.orgmode.server"),
   require("config.orgmode.highlights"),
+  require("config.orgmode.emphasis_fallback"),
   require("config.orgmode.ui"),
   require("config.orgmode.options"),
   require("config.orgmode.capture_patch"),
