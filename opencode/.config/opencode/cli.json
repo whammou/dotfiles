@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "onedark-dark"
+  },
+  "keybinds": {
+    "leader": "ctrl+a",
+    "agent.cycle": "tab",
+    "agent.cycle.reverse": "shift+tab",
+    "app.exit": "ctrl+q,<leader>q",
+    "command.palette.show": "alt+shift+p",
+    "session.interrupt": "shift+alt+k",
+    "session.child.next": "ctrl+right",
+    "session.child.previous": "ctrl+left",
+    "session.parent": "<leader>up",
+    "session.page.up": "ctrl+b",
+    "session.page.down": "ctrl+f",
+    "session.line.up": "up",
+    "session.line.down": "down",
+    "session.first": "ctrl+g,home",
+    "session.last": "ctrl+shift+g,end",
+    "session.toggle.thinking": "<leader>t",
+    "input.submit": "return,enter",
+    "input.newline": "shift+return,ctrl+j",
+    "input.line.home": "ctrl+z"
+  },
+  "plugins": [
+    "oh-my-openagent@latest",
+    {
+      "package": "opencode-vim@latest",
+      "options": {
+        "vim": {
+          "defaultMode": "normal"
+        }
+      }
+    },
+    {
+      "package": "@renjfk/opencode-notify@latest",
+      "options": {
+        "ntfy": {
+          "server": "https://ntfy.whammou.dedyn.io",
+          "topic": "opencode",
+          "tokenEnv": "NTFY_TOKEN"
+        }
+      }
+    }
+  ],
+  "session": {
+    "thinking": "hide"
+  }
+}
