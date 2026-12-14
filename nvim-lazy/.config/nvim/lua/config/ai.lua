@@ -112,6 +112,7 @@ require("sidekick").setup({
     },
     tools = {
       opencode = {
+        native_scroll = true,
         cmd = { "opencode", "--continue", "/tmp/placeholder" },
       },
       opencode_attach = {

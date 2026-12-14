@@ -41,7 +41,7 @@ local sync_enabled = type(google.client_id) == "string" and google.client_id ~= 
 
 M.opts = {
   week_start = "monday",
-  hours = { start = 6, ["end"] = 22 },
+  hours = { start = 0, ["end"] = 24 },
   window = {
     mode = "float",
     border = "single",
