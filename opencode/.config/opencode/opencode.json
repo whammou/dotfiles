@@ -3,9 +3,39 @@
   "instructions": [
     "~/.omo/instructions/codegraph.md"
   ],
+  "experimental": {
+    "subagent_depth": 2,
+    "todo": true
+  },
   "agents": {
     "title": {
       "model": "google/gemini-3.1-flash-lite"
+    },
+    "build": {
+      "color": "#61afef"
+    },
+    "plan": {
+      "color": "#c678dd"
+    },
+    "explore": {
+      "model": "opencode/big-pickle",
+      "color": "#e5c07b"
+    },
+    "general": {
+      "model": "opencode/big-pickle",
+      "color": "#d19a66"
+    },
+    "orchestrator": {
+      "model": "opencode/big-pickle"
+    },
+    "builder": {
+      "model": "opencode/big-pickle"
+    },
+    "reviewer": {
+      "model": "opencode/big-pickle"
+    },
+    "researcher": {
+      "model": "opencode/big-pickle"
     }
   },
   "mcp": {
