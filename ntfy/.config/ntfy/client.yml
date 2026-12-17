@@ -35,40 +35,23 @@ default-password: "Unlimitednova199-"
 #
 
 subscribe:
-  # High priority alerts - critical urgency, persistent
+  # Handler commands delegate to ntfy-dunst-action: it preserves the previous
+  # priority->urgency and bold-prefix behavior and adds ntfy action forwarding.
 
   # OpenCode notifications - normal urgency
   - topic: opencode
     command: |
-      case "$priority" in
-        5|4) urgency="critical" ;;
-        3)   urgency="normal" ;;
-        *)   urgency="low" ;;
-      esac
-      message=$(printf '%s' "$message" | perl -pe 's{^((?:[^<>\n:/.]){1,40}):(?=\s)}{<b>$1</b>:}')
-      dunstify -a "display-ntfy" -u "$urgency" "$title" "$message"
+      "$HOME/.local/bin/ntfy-dunst-action" --category opencode
 
   # Android notifications - map priority to urgency
   - topic: android-notifications
     command: |
-      case "$priority" in
-        5|4) urgency="critical" ;;
-        3)   urgency="normal" ;;
-        *)   urgency="low" ;;
-      esac
-      message=$(printf '%s' "$message" | perl -pe 's{^((?:[^<>\n:/.]){1,40}):(?=\s)}{<b>$1</b>:}')
-      dunstify -a "display-ntfy" -u "$urgency" "$title" "$message"
+      "$HOME/.local/bin/ntfy-dunst-action"
 
   # OrgMode - low urgency, transient
   - topic: orgmode
     command: |
-      case "$priority" in
-        5|4) urgency="critical" ;;
-        3)   urgency="normal" ;;
-        *)   urgency="low" ;;
-      esac
-      message=$(printf '%s' "$message" | perl -pe 's{^((?:[^<>\n:/.]){1,40}):(?=\s)}{<b>$1</b>:}')
-      dunstify -a "display-ntfy" -u "$urgency" "$title" "$message"
+      "$HOME/.local/bin/ntfy-dunst-action"
 
   # Actions - with icon based on tags
   - topic: actions
@@ -80,16 +63,9 @@ subscribe:
         *error*)  icon="dialog-error" ;;
         *)        icon="dialog-information" ;;
       esac
-      message=$(printf '%s' "$message" | perl -pe 's{^((?:[^<>\n:/.]){1,40}):(?=\s)}{<b>$1</b>:}')
-      dunstify -a "display-ntfy" -i "$icon" "$title" "$message"
+      "$HOME/.local/bin/ntfy-dunst-action" --icon "$icon"
 
   # draobpilc - normal urgency
   - topic: draobpilc
     command: |
-      case "$priority" in
-        5|4) urgency="critical" ;;
-        3)   urgency="normal" ;;
-        *)   urgency="low" ;;
-      esac
-      message=$(printf '%s' "$message" | perl -pe 's{^((?:[^<>\n:/.]){1,40}):(?=\s)}{<b>$1</b>:}')
-      dunstify -a "display-ntfy" -u "$urgency" "$title" "$message"
+      "$HOME/.local/bin/ntfy-dunst-action"
