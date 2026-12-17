@@ -10,6 +10,7 @@
     "app.exit": "ctrl+q,<leader>q",
     "command.palette.show": "alt+shift+p",
     "session.interrupt": "shift+alt+k",
+    "composer.subagent.interrupt": "alt+q",
     "session.child.next": "ctrl+right",
     "session.child.previous": "ctrl+left",
     "session.parent": "<leader>up",

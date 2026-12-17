@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
   "instructions": [
     "~/.omo/instructions/codegraph.md"
   ],
@@ -18,7 +19,7 @@
       "color": "#c678dd"
     },
     "explore": {
-      "model": "opencode/big-pickle",
+      "model": "google/gemini-3.5-flash-lite",
       "color": "#e5c07b"
     },
     "general": {
@@ -32,7 +33,7 @@
       "model": "opencode/big-pickle"
     },
     "reviewer": {
-      "model": "opencode/big-pickle"
+      "model": "google/gemini-3.5-flash-lite"
     },
     "researcher": {
       "model": "opencode/big-pickle"
@@ -83,8 +84,153 @@
     },
     {
       "action": "shell",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
       "resource": "rm *",
-      "effect": "deny"
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "dd *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "mkfs*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "truncate *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "shred *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "chmod -R*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "chown -R*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sudo *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "systemctl*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "shutdown*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "reboot*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "kill *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pkill*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "killall*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git pull *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git restore *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git checkout -- *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "curl *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "wget *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pip install*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pip3 install*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm install*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm i *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm publish*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "docker run*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "docker system prune*",
+      "effect": "ask"
     }
   ]
 }
