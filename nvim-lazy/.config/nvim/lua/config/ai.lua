@@ -20,7 +20,7 @@ for _, buf in ipairs(vim.api.nvim_list_bufs()) do
   end
 end
 
-local opencode_project_id = os.getenv("OPENCODE_PROJECT_ID")
+local opencode_project_id = os.getenv("OPENCODE_PASSWORD")
 local opencode_server = os.getenv("OPENCODE_SERVER")
 
 local sidekick_float_cols = 100
@@ -97,13 +97,9 @@ require("sidekick").setup({
         end
         dir = dir and vim.fs.normalize(dir) or vim.fn.getcwd(0) or vim.uv.cwd()
         terminal.cwd = dir
-        for i, arg in ipairs(terminal.tool.cmd) do
-          if arg == "--dir" then
-            terminal.tool.cmd[i + 1] = dir
-            return
-          end
+        if terminal.tool.cmd[#terminal.tool.cmd] == "/tmp/placeholder" then
+          terminal.tool.cmd[#terminal.tool.cmd] = dir
         end
-        terminal.tool.cmd[#terminal.tool.cmd] = dir
       end,
     },
     mux = {
@@ -118,12 +114,9 @@ require("sidekick").setup({
       opencode_attach = {
         cmd = {
           "opencode",
-          "attach",
-          "-p",
-          opencode_project_id,
+          "--server",
           opencode_server,
           "--continue",
-          "--dir",
           "/tmp/placeholder",
         },
       },
